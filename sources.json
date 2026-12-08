@@ -41,8 +41,9 @@
     ],
     "kind": "programme",
     "title": "Funza Lushaka Bursary Programme",
-    "enabled": true,
-    "tier": "official"
+    "enabled": false,
+    "tier": "official",
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "dffe",
@@ -53,8 +54,9 @@
     ],
     "kind": "programme",
     "title": "DFFE bursary programme",
-    "enabled": true,
-    "tier": "official"
+    "enabled": false,
+    "tier": "official",
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "nedbank",
@@ -72,16 +74,17 @@
   },
   {
     "key": "standard_bank",
-    "url": "https://careers.standardbank.com/sbg/standard-bank-group/careers/early-careers/bursaries",
+    "url": "https://www.standardbank.com/sbg/standard-bank-group/careers/students-and-graduates/bursaries",
     "hosts": [
-      "careers.standardbank.com",
       "www.standardbank.com",
-      "standardbank.com"
+      "standardbank.com",
+      "careers.standardbank.com"
     ],
     "kind": "programme",
     "title": "Standard Bank Group bursaries",
     "enabled": true,
-    "tier": "official"
+    "tier": "official",
+    "note": "Page moved (old URL gave 404). Standard Bank sends applicants to Study Trust, its administrator, for the application."
   },
   {
     "key": "absa",
@@ -177,8 +180,9 @@
     ],
     "kind": "programme",
     "title": "NSFAS funding",
-    "enabled": true,
-    "tier": "official"
+    "enabled": false,
+    "tier": "official",
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "funza_lushaka_dbe",
@@ -224,8 +228,9 @@
       "uj.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
-    "tier": "official"
+    "enabled": false,
+    "tier": "official",
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand."
   },
   {
     "key": "nwu",
@@ -245,9 +250,9 @@
       "up.ac.za"
     ],
     "detail_limit": 6,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "UP funding hub: each external funder has its own page with open/closing dates. Confirm funder and apply link on the page.",
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand.",
     "link_pattern": "/funding-site/funding/"
   },
   {
@@ -259,9 +264,9 @@
     ],
     "kind": "programme",
     "title": "UP postgraduate funding opportunities",
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand."
   },
   {
     "key": "ufs_outside",
@@ -353,15 +358,15 @@
   },
   {
     "key": "mandela_pg",
-    "url": "https://postgraduate.mandela.ac.za/Financial-Matters/Funding-your-studies",
+    "url": "https://rd.mandela.ac.za/Postgraduate-Student-Funding",
     "hosts": [
-      "postgraduate.mandela.ac.za"
+      "rd.mandela.ac.za"
     ],
     "kind": "programme",
-    "title": "Nelson Mandela University postgraduate funding",
+    "title": "Nelson Mandela University postgraduate student funding",
     "enabled": true,
     "tier": "official",
-    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+    "note": "Replaces postgraduate.mandela.ac.za, which gave 404 to the checker."
   },
   {
     "key": "tut_fund",
@@ -398,9 +403,9 @@
     ],
     "kind": "programme",
     "title": "CPUT bursary opportunities (external funders)",
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "cput_postgrad",
@@ -411,9 +416,9 @@
     ],
     "kind": "programme",
     "title": "CPUT postgraduate funding opportunities",
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "2027 call closed 4 Dec 2026 per search result. Check for the next call."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "dut_bursaries",
@@ -436,9 +441,9 @@
       "uwc.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "UWC bursaries and opportunities. Child pages exist, for example the Old Mutual Education Trust. URL inferred from a child page."
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand."
   },
   {
     "key": "unisa_postgrad",
@@ -458,26 +463,28 @@
     "url": "https://www.sun.ac.za/english/maties/Pages/BursariesAndLoans-BursariesAvailable.aspx",
     "hosts": [
       "www.sun.ac.za",
-      "sun.ac.za"
+      "sun.ac.za",
+      "www0.sun.ac.za"
     ],
     "kind": "programme",
     "title": "Stellenbosch University bursaries available",
     "enabled": true,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Redirected outside the allow list on the first run. Added www0.sun.ac.za (seen in search results); confirm on the next run."
   },
   {
     "key": "sun_postgrad",
     "url": "https://www.sun.ac.za/english/research-innovation/Research-Development/postgraduate-funding-board",
     "hosts": [
       "www.sun.ac.za",
-      "sun.ac.za"
+      "sun.ac.za",
+      "www0.sun.ac.za"
     ],
     "kind": "programme",
     "title": "Stellenbosch University postgraduate funding board",
     "enabled": true,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Redirected outside the allow list on the first run. Added www0.sun.ac.za (seen in search results); confirm on the next run."
   },
   {
     "key": "univen",
@@ -487,9 +494,9 @@
       "univen.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "ul",
@@ -499,9 +506,9 @@
       "ul.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "unizulu",
@@ -511,9 +518,9 @@
       "unizulu.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "wsu",
@@ -523,9 +530,9 @@
       "wsu.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: redirects to a host that is not on the allow list. Find the redirect target and bursary page, then re-enable."
   },
   {
     "key": "vut",
@@ -571,9 +578,9 @@
       "spu.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "ump",
@@ -583,9 +590,9 @@
       "ump.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "smu",
@@ -643,9 +650,9 @@
       "cathsseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "seta_ceta",
@@ -679,9 +686,9 @@
       "etdpseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_ewseta",
@@ -691,9 +698,9 @@
       "ewseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_fasset",
@@ -703,9 +710,9 @@
       "fasset.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_fpmseta",
@@ -715,9 +722,9 @@
       "fpmseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_foodbev",
@@ -727,9 +734,9 @@
       "foodbev.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_hwseta",
@@ -739,9 +746,9 @@
       "hwseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_inseta",
@@ -751,9 +758,9 @@
       "inseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_lgseta",
@@ -763,9 +770,9 @@
       "lgseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "seta_mictseta",
@@ -811,9 +818,9 @@
       "pseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "seta_sasseta",
@@ -823,21 +830,22 @@
       "sasseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: robots.txt could not be read (server error). Not bypassed. Add by hand."
   },
   {
     "key": "seta_serviceseta",
-    "url": "https://www.serviceseta.org.za/",
+    "url": "https://www.serviceseta.org.za/resources/bursaries-2/",
     "hosts": [
       "www.serviceseta.org.za",
       "serviceseta.org.za"
     ],
-    "detail_limit": 4,
     "enabled": true,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Page invites employed individuals. An older page lists unemployed bursaries too. Confirm who can apply before listing.",
+    "kind": "programme",
+    "title": "Services SETA bursaries"
   },
   {
     "key": "seta_teta",
@@ -859,9 +867,9 @@
       "wrseta.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "gov_nrf",
@@ -883,9 +891,9 @@
       "samrc.ac.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_csir",
@@ -907,9 +915,9 @@
       "necsa.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_armscor",
@@ -931,9 +939,9 @@
       "idc.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand."
   },
   {
     "key": "gov_dbsa",
@@ -943,9 +951,9 @@
       "dbsa.org"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_sanbi",
@@ -955,9 +963,9 @@
       "sanbi.org"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_dhet",
@@ -979,9 +987,9 @@
       "dsti.gov.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_dsac",
@@ -991,9 +999,9 @@
       "dsac.gov.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "gov_dws",
@@ -1003,9 +1011,9 @@
       "dws.gov.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: robots.txt could not be read (server error). Not bypassed. Add by hand."
   },
   {
     "key": "gov_health_dept",
@@ -1027,9 +1035,9 @@
       "treasury.gov.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_eskom",
@@ -1039,9 +1047,9 @@
       "eskom.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_sanral",
@@ -1051,9 +1059,9 @@
       "sanral.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "gov_prasa",
@@ -1063,9 +1071,9 @@
       "prasa.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: connection timed out."
   },
   {
     "key": "gov_acsa",
@@ -1075,9 +1083,9 @@
       "airports.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_mtn",
@@ -1087,9 +1095,9 @@
       "mtn.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_telkom",
@@ -1099,9 +1107,9 @@
       "telkom.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_firstrand",
@@ -1111,9 +1119,9 @@
       "firstrand.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "co_oldmutual",
@@ -1123,9 +1131,9 @@
       "oldmutual.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: robots.txt could not be read (server error). Not bypassed. Add by hand."
   },
   {
     "key": "co_sanlam",
@@ -1135,9 +1143,9 @@
       "sanlam.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: redirects to a host that is not on the allow list. Find the redirect target and bursary page, then re-enable."
   },
   {
     "key": "co_discovery",
@@ -1147,9 +1155,9 @@
       "discovery.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_investec",
@@ -1159,9 +1167,9 @@
       "investec.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: site answered HTTP 403 to the automated request. Not bypassed. Add its bursaries by hand."
   },
   {
     "key": "co_sibanye",
@@ -1171,9 +1179,9 @@
       "sibanyestillwater.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_angloamerican",
@@ -1183,9 +1191,9 @@
       "angloamerican.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_goldfields",
@@ -1195,9 +1203,9 @@
       "goldfields.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: its TLS certificate fails verification from the checker. Verification is not switched off. Add by hand or find another official page."
   },
   {
     "key": "co_exxaro",
@@ -1207,9 +1215,9 @@
       "exxaro.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_sappi",
@@ -1219,9 +1227,9 @@
       "sappi.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: robots.txt could not be read (server error). Not bypassed. Add by hand."
   },
   {
     "key": "co_mondi",
@@ -1231,9 +1239,9 @@
       "mondigroup.com"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_woolworths",
@@ -1243,9 +1251,9 @@
       "woolworths.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "co_capitec",
@@ -1255,9 +1263,9 @@
       "capitec.co.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+    "note": "Disabled 2026-12-09: redirects to a host that is not on the allow list. Find the redirect target and bursary page, then re-enable."
   },
   {
     "key": "fnd_isfap",
@@ -1267,9 +1275,9 @@
       "isfap.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "fnd_saica",
@@ -1303,9 +1311,9 @@
       "omt.org.za"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "fnd_motsepe",
@@ -1315,9 +1323,9 @@
       "motsepefoundation.org"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "fnd_mastercardfdn",
@@ -1327,9 +1335,9 @@
       "mastercardfdn.org"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Disabled 2026-12-09: no bursary link found on the root page. Needs the real bursary page URL before it can work."
   },
   {
     "key": "fnd_canoncollins",
@@ -1339,9 +1347,9 @@
       "canoncollins.org.uk"
     ],
     "detail_limit": 4,
-    "enabled": true,
+    "enabled": false,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Disabled 2026-12-09: request raised an unexpected error. Find the correct URL."
   },
   {
     "key": "fnd_chevening",
@@ -1375,8 +1383,20 @@
       "daad.de"
     ],
     "detail_limit": 4,
+    "enabled": false,
+    "tier": "official",
+    "note": "Disabled 2026-12-09: robots.txt could not be read (server error). Not bypassed. Add by hand."
+  },
+  {
+    "key": "mandela_pgrs",
+    "url": "https://rd.mandela.ac.za/Postgraduate-Student-Funding/Postgraduate-Research-Scholarships",
+    "hosts": [
+      "rd.mandela.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Nelson Mandela University Postgraduate Research Scholarships",
     "enabled": true,
     "tier": "official",
-    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+    "note": "Search result showed a closing date of 5 Oct 2026; a 2027 call may be open. Check the page."
   }
 ]
