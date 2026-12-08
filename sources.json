@@ -236,5 +236,1147 @@
     "detail_limit": 4,
     "enabled": true,
     "tier": "official"
+  },
+  {
+    "key": "up_funding",
+    "url": "https://www.up.ac.za/funding",
+    "hosts": [
+      "www.up.ac.za",
+      "up.ac.za"
+    ],
+    "detail_limit": 6,
+    "enabled": true,
+    "tier": "official",
+    "note": "UP funding hub: each external funder has its own page with open/closing dates. Confirm funder and apply link on the page.",
+    "link_pattern": "/funding-site/funding/"
+  },
+  {
+    "key": "up_postgrad",
+    "url": "https://www.up.ac.za/students/postgraduate-funding-opportunities",
+    "hosts": [
+      "www.up.ac.za",
+      "up.ac.za"
+    ],
+    "kind": "programme",
+    "title": "UP postgraduate funding opportunities",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "ufs_outside",
+    "url": "https://www.ufs.ac.za/kovsielife/unlisted/bursaries/outside-bursaries",
+    "hosts": [
+      "www.ufs.ac.za",
+      "ufs.ac.za"
+    ],
+    "kind": "programme",
+    "title": "UFS external bursaries",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "ufs_postgrad",
+    "url": "https://www.ufs.ac.za/centreforgraduatesupport/centreforgraduatesupport/funding1/postgraduate-bursaries",
+    "hosts": [
+      "www.ufs.ac.za",
+      "ufs.ac.za"
+    ],
+    "kind": "programme",
+    "title": "UFS postgraduate bursaries",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "ufs_internal",
+    "url": "https://www.ufs.ac.za/kovsielife/student-fin/bursaries/ufs-internal-bursaries",
+    "hosts": [
+      "www.ufs.ac.za",
+      "ufs.ac.za"
+    ],
+    "kind": "programme",
+    "title": "UFS internal bursaries",
+    "enabled": true,
+    "tier": "official",
+    "note": "UFS own funds. Mostly automatic or by faculty; check how students apply."
+  },
+  {
+    "key": "ukzn_funding",
+    "url": "https://studentfunding.ukzn.ac.za/bursaries/",
+    "hosts": [
+      "studentfunding.ukzn.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "UKZN Department of Student Funding bursary list."
+  },
+  {
+    "key": "rhodes_external",
+    "url": "https://www.ru.ac.za/researchgateway/postgraduates/funding/external/",
+    "hosts": [
+      "www.ru.ac.za",
+      "ru.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Rhodes University external postgraduate funding",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "rhodes_internal",
+    "url": "https://www.ru.ac.za/researchgateway/postgraduates/funding/internal/",
+    "hosts": [
+      "www.ru.ac.za",
+      "ru.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Rhodes University internal postgraduate funding",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "mandela_ug",
+    "url": "https://myfuture.mandela.ac.za/Funding-your-studies",
+    "hosts": [
+      "myfuture.mandela.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Nelson Mandela University undergraduate funding",
+    "enabled": true,
+    "tier": "official",
+    "note": "Mostly merit awards and sponsor bursaries. Read the page for current calls."
+  },
+  {
+    "key": "mandela_pg",
+    "url": "https://postgraduate.mandela.ac.za/Financial-Matters/Funding-your-studies",
+    "hosts": [
+      "postgraduate.mandela.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Nelson Mandela University postgraduate funding",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "tut_fund",
+    "url": "https://www.tut.ac.za/student-finance/undergraduate/tut-bursary-and-scholarship-fund/",
+    "hosts": [
+      "www.tut.ac.za",
+      "tut.ac.za"
+    ],
+    "kind": "programme",
+    "title": "TUT Bursary and Scholarship Fund",
+    "enabled": true,
+    "tier": "official",
+    "note": "TUT fund for students who do not qualify for NSFAS. Confirm application window on the page."
+  },
+  {
+    "key": "tut_postgrad",
+    "url": "https://www.tut.ac.za/student-finance/postgraduate-funding/",
+    "hosts": [
+      "www.tut.ac.za",
+      "tut.ac.za"
+    ],
+    "kind": "programme",
+    "title": "TUT postgraduate funding",
+    "enabled": true,
+    "tier": "official",
+    "note": "Page says top performers are awarded automatically from 2026. Confirm before listing."
+  },
+  {
+    "key": "cput_external",
+    "url": "https://www.cput.ac.za/student/quick-links/bursary-opportunities",
+    "hosts": [
+      "www.cput.ac.za",
+      "cput.ac.za"
+    ],
+    "kind": "programme",
+    "title": "CPUT bursary opportunities (external funders)",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "cput_postgrad",
+    "url": "https://www.cput.ac.za/study-at-cput/postgraduate/funding-opportunities",
+    "hosts": [
+      "www.cput.ac.za",
+      "cput.ac.za"
+    ],
+    "kind": "programme",
+    "title": "CPUT postgraduate funding opportunities",
+    "enabled": true,
+    "tier": "official",
+    "note": "2027 call closed 4 Dec 2026 per search result. Check for the next call."
+  },
+  {
+    "key": "dut_bursaries",
+    "url": "https://www.dut.ac.za/student_services/bursaries/",
+    "hosts": [
+      "www.dut.ac.za",
+      "dut.ac.za"
+    ],
+    "kind": "programme",
+    "title": "DUT bursaries and scholarships",
+    "enabled": true,
+    "tier": "official",
+    "note": "Hub page that lists many bursaries inline. Add each funder as its own listing after reading the page."
+  },
+  {
+    "key": "uwc_bursaries",
+    "url": "https://www.uwc.ac.za/admission-and-financial-aid/fees-and-financial-aid/bursaries-and-opportunities",
+    "hosts": [
+      "www.uwc.ac.za",
+      "uwc.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "UWC bursaries and opportunities. Child pages exist, for example the Old Mutual Education Trust. URL inferred from a child page."
+  },
+  {
+    "key": "unisa_postgrad",
+    "url": "https://www.unisa.ac.za/sites/myunisa/default/Student-Affairs-&-SRC/Student-funding:-bursaries-&-loans/Postgraduate-Bursaries",
+    "hosts": [
+      "www.unisa.ac.za",
+      "unisa.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Unisa postgraduate bursaries",
+    "enabled": true,
+    "tier": "official",
+    "note": "2027 round was 21 Sep to 30 Nov 2026 per search result. Check for the next round."
+  },
+  {
+    "key": "sun_bursaries",
+    "url": "https://www.sun.ac.za/english/maties/Pages/BursariesAndLoans-BursariesAvailable.aspx",
+    "hosts": [
+      "www.sun.ac.za",
+      "sun.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Stellenbosch University bursaries available",
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "sun_postgrad",
+    "url": "https://www.sun.ac.za/english/research-innovation/Research-Development/postgraduate-funding-board",
+    "hosts": [
+      "www.sun.ac.za",
+      "sun.ac.za"
+    ],
+    "kind": "programme",
+    "title": "Stellenbosch University postgraduate funding board",
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "univen",
+    "url": "https://www.univen.ac.za/",
+    "hosts": [
+      "www.univen.ac.za",
+      "univen.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "ul",
+    "url": "https://www.ul.ac.za/",
+    "hosts": [
+      "www.ul.ac.za",
+      "ul.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "unizulu",
+    "url": "https://www.unizulu.ac.za/",
+    "hosts": [
+      "www.unizulu.ac.za",
+      "unizulu.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "wsu",
+    "url": "https://www.wsu.ac.za/",
+    "hosts": [
+      "www.wsu.ac.za",
+      "wsu.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "vut",
+    "url": "https://www.vut.ac.za/",
+    "hosts": [
+      "www.vut.ac.za",
+      "vut.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "cut",
+    "url": "https://www.cut.ac.za/",
+    "hosts": [
+      "www.cut.ac.za",
+      "cut.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "mut",
+    "url": "https://www.mut.ac.za/",
+    "hosts": [
+      "www.mut.ac.za",
+      "mut.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "spu",
+    "url": "https://www.spu.ac.za/",
+    "hosts": [
+      "www.spu.ac.za",
+      "spu.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "ump",
+    "url": "https://www.ump.ac.za/",
+    "hosts": [
+      "www.ump.ac.za",
+      "ump.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "smu",
+    "url": "https://www.smu.ac.za/",
+    "hosts": [
+      "www.smu.ac.za",
+      "smu.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "ufh",
+    "url": "https://www.ufh.ac.za/",
+    "hosts": [
+      "www.ufh.ac.za",
+      "ufh.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Root page: replace with the bursary page URL once found."
+  },
+  {
+    "key": "seta_agriseta",
+    "url": "https://www.agriseta.co.za/",
+    "hosts": [
+      "www.agriseta.co.za",
+      "agriseta.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_bankseta",
+    "url": "https://www.bankseta.org.za/",
+    "hosts": [
+      "www.bankseta.org.za",
+      "bankseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_cathsseta",
+    "url": "https://www.cathsseta.org.za/",
+    "hosts": [
+      "www.cathsseta.org.za",
+      "cathsseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_ceta",
+    "url": "https://www.ceta.org.za/",
+    "hosts": [
+      "www.ceta.org.za",
+      "ceta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_chieta",
+    "url": "https://www.chieta.org.za/",
+    "hosts": [
+      "www.chieta.org.za",
+      "chieta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_etdpseta",
+    "url": "https://www.etdpseta.org.za/",
+    "hosts": [
+      "www.etdpseta.org.za",
+      "etdpseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_ewseta",
+    "url": "https://www.ewseta.org.za/",
+    "hosts": [
+      "www.ewseta.org.za",
+      "ewseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_fasset",
+    "url": "https://www.fasset.org.za/",
+    "hosts": [
+      "www.fasset.org.za",
+      "fasset.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_fpmseta",
+    "url": "https://www.fpmseta.org.za/",
+    "hosts": [
+      "www.fpmseta.org.za",
+      "fpmseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_foodbev",
+    "url": "https://www.foodbev.co.za/",
+    "hosts": [
+      "www.foodbev.co.za",
+      "foodbev.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_hwseta",
+    "url": "https://www.hwseta.org.za/",
+    "hosts": [
+      "www.hwseta.org.za",
+      "hwseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_inseta",
+    "url": "https://www.inseta.org.za/",
+    "hosts": [
+      "www.inseta.org.za",
+      "inseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_lgseta",
+    "url": "https://www.lgseta.org.za/",
+    "hosts": [
+      "www.lgseta.org.za",
+      "lgseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_mictseta",
+    "url": "https://www.mict.org.za/",
+    "hosts": [
+      "www.mict.org.za",
+      "mict.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_mqa",
+    "url": "https://www.mqa.org.za/",
+    "hosts": [
+      "www.mqa.org.za",
+      "mqa.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_merseta",
+    "url": "https://www.merseta.org.za/",
+    "hosts": [
+      "www.merseta.org.za",
+      "merseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_pseta",
+    "url": "https://www.pseta.org.za/",
+    "hosts": [
+      "www.pseta.org.za",
+      "pseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_sasseta",
+    "url": "https://www.sasseta.org.za/",
+    "hosts": [
+      "www.sasseta.org.za",
+      "sasseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_serviceseta",
+    "url": "https://www.serviceseta.org.za/",
+    "hosts": [
+      "www.serviceseta.org.za",
+      "serviceseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_teta",
+    "url": "https://www.teta.org.za/",
+    "hosts": [
+      "www.teta.org.za",
+      "teta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "seta_wrseta",
+    "url": "https://www.wrseta.org.za/",
+    "hosts": [
+      "www.wrseta.org.za",
+      "wrseta.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. SETA root page."
+  },
+  {
+    "key": "gov_nrf",
+    "url": "https://www.nrf.ac.za/",
+    "hosts": [
+      "www.nrf.ac.za",
+      "nrf.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_samrc",
+    "url": "https://www.samrc.ac.za/",
+    "hosts": [
+      "www.samrc.ac.za",
+      "samrc.ac.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_csir",
+    "url": "https://www.csir.co.za/",
+    "hosts": [
+      "www.csir.co.za",
+      "csir.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_necsa",
+    "url": "https://www.necsa.co.za/",
+    "hosts": [
+      "www.necsa.co.za",
+      "necsa.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_armscor",
+    "url": "https://www.armscor.co.za/",
+    "hosts": [
+      "www.armscor.co.za",
+      "armscor.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_idc",
+    "url": "https://www.idc.co.za/",
+    "hosts": [
+      "www.idc.co.za",
+      "idc.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_dbsa",
+    "url": "https://www.dbsa.org/",
+    "hosts": [
+      "www.dbsa.org",
+      "dbsa.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_sanbi",
+    "url": "https://www.sanbi.org/",
+    "hosts": [
+      "www.sanbi.org",
+      "sanbi.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_dhet",
+    "url": "https://www.dhet.gov.za/",
+    "hosts": [
+      "www.dhet.gov.za",
+      "dhet.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_dsti",
+    "url": "https://www.dsti.gov.za/",
+    "hosts": [
+      "www.dsti.gov.za",
+      "dsti.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_dsac",
+    "url": "https://www.dsac.gov.za/",
+    "hosts": [
+      "www.dsac.gov.za",
+      "dsac.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_dws",
+    "url": "https://www.dws.gov.za/",
+    "hosts": [
+      "www.dws.gov.za",
+      "dws.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_health_dept",
+    "url": "https://www.health.gov.za/",
+    "hosts": [
+      "www.health.gov.za",
+      "health.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_treasury",
+    "url": "https://www.treasury.gov.za/",
+    "hosts": [
+      "www.treasury.gov.za",
+      "treasury.gov.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_eskom",
+    "url": "https://www.eskom.co.za/",
+    "hosts": [
+      "www.eskom.co.za",
+      "eskom.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_sanral",
+    "url": "https://www.sanral.co.za/",
+    "hosts": [
+      "www.sanral.co.za",
+      "sanral.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_prasa",
+    "url": "https://www.prasa.com/",
+    "hosts": [
+      "www.prasa.com",
+      "prasa.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "gov_acsa",
+    "url": "https://www.airports.co.za/",
+    "hosts": [
+      "www.airports.co.za",
+      "airports.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails."
+  },
+  {
+    "key": "co_mtn",
+    "url": "https://www.mtn.co.za/",
+    "hosts": [
+      "www.mtn.co.za",
+      "mtn.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_telkom",
+    "url": "https://www.telkom.co.za/",
+    "hosts": [
+      "www.telkom.co.za",
+      "telkom.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_firstrand",
+    "url": "https://www.firstrand.co.za/",
+    "hosts": [
+      "www.firstrand.co.za",
+      "firstrand.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_oldmutual",
+    "url": "https://www.oldmutual.co.za/",
+    "hosts": [
+      "www.oldmutual.co.za",
+      "oldmutual.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_sanlam",
+    "url": "https://www.sanlam.co.za/",
+    "hosts": [
+      "www.sanlam.co.za",
+      "sanlam.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_discovery",
+    "url": "https://www.discovery.co.za/",
+    "hosts": [
+      "www.discovery.co.za",
+      "discovery.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_investec",
+    "url": "https://www.investec.com/",
+    "hosts": [
+      "www.investec.com",
+      "investec.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_sibanye",
+    "url": "https://www.sibanyestillwater.com/",
+    "hosts": [
+      "www.sibanyestillwater.com",
+      "sibanyestillwater.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_angloamerican",
+    "url": "https://www.angloamerican.com/",
+    "hosts": [
+      "www.angloamerican.com",
+      "angloamerican.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_goldfields",
+    "url": "https://www.goldfields.com/",
+    "hosts": [
+      "www.goldfields.com",
+      "goldfields.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_exxaro",
+    "url": "https://www.exxaro.com/",
+    "hosts": [
+      "www.exxaro.com",
+      "exxaro.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_sappi",
+    "url": "https://www.sappi.com/",
+    "hosts": [
+      "www.sappi.com",
+      "sappi.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_mondi",
+    "url": "https://www.mondigroup.com/",
+    "hosts": [
+      "www.mondigroup.com",
+      "mondigroup.com"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_woolworths",
+    "url": "https://www.woolworths.co.za/",
+    "hosts": [
+      "www.woolworths.co.za",
+      "woolworths.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "co_capitec",
+    "url": "https://www.capitec.co.za/",
+    "hosts": [
+      "www.capitec.co.za",
+      "capitec.co.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Company root page; replace with its bursary page once found."
+  },
+  {
+    "key": "fnd_isfap",
+    "url": "https://www.isfap.org.za/",
+    "hosts": [
+      "www.isfap.org.za",
+      "isfap.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_saica",
+    "url": "https://www.saica.org.za/",
+    "hosts": [
+      "www.saica.org.za",
+      "saica.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_allangrayorbis",
+    "url": "https://www.allangrayorbis.org/",
+    "hosts": [
+      "www.allangrayorbis.org",
+      "allangrayorbis.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_omt",
+    "url": "https://www.omt.org.za/",
+    "hosts": [
+      "www.omt.org.za",
+      "omt.org.za"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_motsepe",
+    "url": "https://www.motsepefoundation.org/",
+    "hosts": [
+      "www.motsepefoundation.org",
+      "motsepefoundation.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_mastercardfdn",
+    "url": "https://www.mastercardfdn.org/",
+    "hosts": [
+      "www.mastercardfdn.org",
+      "mastercardfdn.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_canoncollins",
+    "url": "https://www.canoncollins.org.uk/",
+    "hosts": [
+      "www.canoncollins.org.uk",
+      "canoncollins.org.uk"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_chevening",
+    "url": "https://www.chevening.org/",
+    "hosts": [
+      "www.chevening.org",
+      "chevening.org"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_cscuk",
+    "url": "https://www.cscuk.fcdo.gov.uk/",
+    "hosts": [
+      "www.cscuk.fcdo.gov.uk",
+      "cscuk.fcdo.gov.uk"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
+  },
+  {
+    "key": "fnd_daad",
+    "url": "https://www.daad.de/",
+    "hosts": [
+      "www.daad.de",
+      "daad.de"
+    ],
+    "detail_limit": 4,
+    "enabled": true,
+    "tier": "official",
+    "note": "Added 2026-12 expansion. URL not yet confirmed by a checker run; disable or fix if it fails. Foundation or scholarship body."
   }
 ]

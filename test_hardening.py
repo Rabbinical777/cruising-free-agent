@@ -167,6 +167,18 @@ class SourcesFileTests(unittest.TestCase):
             if s['key'] in ('studytrust', 'careerwise', 'zabursaries'):
                 self.assertEqual(s['tier'], 'lead')
 
+    def test_link_patterns_compile_and_use_https_urls(self):
+        import re
+        for s in self.sources:
+            re.compile(s.get('link_pattern') or 'x')
+            self.assertTrue(s['url'].startswith('https://'), s['key'])
+
+    def test_custom_link_pattern_finds_listings_without_the_word_bursary(self):
+        src = {'key': 'hub', 'url': 'https://example.org/funding', 'link_pattern': r'/funding-site/funding/'}
+        html = '<a href="/funding-site/funding/kn-inzuzo-trust-2026">KN Inzuzo Trust 2026</a><a href="/about">About</a>'
+        rows = c.extract_links(html, src['url'], src)
+        self.assertEqual([r['url'] for r in rows], ['https://example.org/funding-site/funding/kn-inzuzo-trust-2026'])
+
 
 if __name__ == '__main__':
     unittest.main()
