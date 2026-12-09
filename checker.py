@@ -123,6 +123,9 @@ class Links(HTMLParser):
 def extract_links(html, base, source):
     parser = Links()
     parser.feed(html)
+    # Some funding hubs name their listings without the word "bursary" (for
+    # example "KN Inzuzo Trust 2026"). A source may set its own link_pattern.
+    pattern = source.get('link_pattern') or r'bursar|scholarship'
     found = {}
     for href, title in parser.links:
         if not href or href.startswith('#'):
@@ -133,7 +136,7 @@ def extract_links(html, base, source):
             continue
         if url.rstrip('/') == canonical_url(base).rstrip('/'):
             continue
-        if not re.search(r'bursar|scholarship', title + ' ' + url, re.I):
+        if not re.search(pattern, title + ' ' + url, re.I):
             continue
         if re.search(r'/(?:tag|category|page|search)/|/feed/?(?:\?|$)', url, re.I):
             continue
