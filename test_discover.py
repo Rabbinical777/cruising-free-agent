@@ -1,0 +1,222 @@
+import unittest
+from datetime import date
+
+import checker as c
+import discover as d
+
+TODAY = date(2026, 12, 14)
+PLAN = {'blocked_domains': ['scholarshipset.com', 'facebook.com'], 'trusted_suffixes': ['.za', '.org', '.gov'],
+        'trusted_hosts': ['vodacom.com'], 'daily_queries': 2, 'max_results': 10,
+        'queries': [{'q': 'bursary {year} a', 'region': 'south_africa'}, {'q': 'bursary {year} b', 'region': 'south_africa'},
+                    {'q': 'scholarship {year} abroad', 'region': 'abroad'}], 'seeds': []}
+
+
+def page(title, body, extra=''):
+    return ('<html><head><title>%s</title><meta name="description" content="Funding for students.">%s</head>'
+            '<body><h1>%s</h1><p>%s</p><p>' % (title, extra, title, body) + 'Apply online. ' * 20 + '</p></body></html>')
+
+
+GOOD = page('Acme Engineering Bursary 2027 | Acme Mining',
+            'The Acme bursary supports South African engineering students. Applications close on 28 February 2027. Apply online.')
+
+
+class Dates(unittest.TestCase):
+    def test_formats(self):
+        got = [x for _, x in d.find_dates('15 December 2026, March 3rd 2027 and 2027-01-31 and 5 Sept 2026')]
+        self.assertEqual(sorted(got), [date(2026, 9, 5), date(2026, 12, 15), date(2027, 1, 31), date(2027, 3, 3)])
+
+    def test_closing_future_picks_date_after_closing_word(self):
+        t = 'Applications open 1 June 2026. Applications close 30 September 2027.'
+        self.assertEqual(d.closing_info(t, TODAY), (date(2027, 9, 30), True))
+
+    def test_open_and_close_on_one_line(self):
+        t = 'Opens 1 June 2027 and closes 30 September 2027.'
+        self.assertEqual(d.closing_info(t, TODAY), (date(2027, 9, 30), True))
+
+    def test_past_only(self):
+        self.assertEqual(d.closing_info('Closing date: 31 August 2026', TODAY), (date(2026, 8, 31), False))
+
+    def test_no_closing_word_no_date(self):
+        self.assertEqual(d.closing_info('Founded on 5 May 2019. Visit us 3 March 2027.', TODAY), (None, False))
+
+    def test_annual_note(self):
+        n = d.annual_note('Bursary info.\nWe open applications every year in September and close in October.')
+        self.assertIn('every year', n)
+        self.assertLessEqual(len(n), 160)
+        self.assertIsNone(d.annual_note('One-off programme for 2026 only.'))
+
+
+class Rules(unittest.TestCase):
+    def test_hosts(self):
+        self.assertTrue(d.host_blocked('www.scholarshipset.com', PLAN['blocked_domains']))
+        self.assertFalse(d.host_blocked('acme.co.za', PLAN['blocked_domains']))
+        self.assertTrue(d.host_trusted('x.ac.za', PLAN))
+        self.assertTrue(d.host_trusted('www.vodacom.com', PLAN))
+        self.assertFalse(d.host_trusted('random-bursaries.com', PLAN))
+
+    def test_mode(self):
+        self.assertEqual(d.mode_for(date(2026, 12, 1)), 'monthly')
+        self.assertEqual(d.mode_for(date(2026, 12, 14)), 'weekly')   # a Monday
+        self.assertEqual(d.mode_for(date(2026, 12, 15)), 'daily')
+        self.assertEqual(d.mode_for(date(2026, 12, 15), 'weekly'), 'weekly')
+
+    def test_queries_year_and_rotation(self):
+        daily = d.queries_for(PLAN, 'daily', TODAY)
+        self.assertEqual(len(daily), 2)
+        self.assertIn('2027', daily[0]['q'])             # second half of the year looks to next intake
+        self.assertEqual(len(d.queries_for(PLAN, 'weekly', TODAY)), 3)
+        a = [q['q'] for q in d.queries_for(PLAN, 'daily', date(2026, 12, 15))]
+        b = [q['q'] for q in d.queries_for(PLAN, 'daily', date(2026, 12, 16))]
+        self.assertNotEqual(a, b)
+
+
+class Analyse(unittest.TestCase):
+    def ctx(self, **k):
+        return dict({'region': 'south_africa'}, **k)
+
+    def test_good_page(self):
+        row, why = d.analyse(GOOD, 'https://acme.co.za/bursary', self.ctx(), TODAY)
+        self.assertIsNone(why)
+        self.assertEqual(row['title'], 'Acme Engineering Bursary 2027')
+        self.assertEqual(row['provider'], 'Acme Mining')
+        self.assertEqual(row['closing_date'], '2027-02-28')
+        self.assertIn('Engineering', row['fields_of_study'])
+        self.assertEqual(row['kind'], 'bursary')
+
+    def test_closed_without_repeat_skipped(self):
+        h = page('Acme Bursary', 'South African students. Closing date: 31 August 2026.')
+        self.assertEqual(d.analyse(h, 'https://acme.co.za/b', self.ctx(), TODAY)[1], 'closed, no sign it repeats')
+
+    def test_closed_but_annual_kept_with_note(self):
+        h = page('Acme Bursary', 'South African students. Closing date: 31 August 2026. We open applications every year in June.')
+        row, why = d.analyse(h, 'https://acme.co.za/b', self.ctx(), TODAY)
+        self.assertIsNone(why)
+        self.assertIn('every year', row['opens_note'])
+
+    def test_generic_title(self):
+        self.assertEqual(d.analyse(page('Bursaries', 'South Africa apply'), 'https://x.za/b', self.ctx(), TODAY)[1], 'generic or missing title')
+
+    def test_not_about_bursary(self):
+        self.assertIn('not about', d.analyse(page('Our Company History', 'South Africa apply'), 'https://x.za/h', self.ctx(), TODAY)[1])
+
+    def test_abroad_needs_south_african_eligibility(self):
+        h = page('Zeta Scholarship 2027', 'For students of Norway only. Deadline 1 March 2027.')
+        self.assertEqual(d.analyse(h, 'https://zeta.org/s', self.ctx(region='abroad'), TODAY)[1], 'not clearly open to South Africans')
+        h2 = page('Zeta Scholarship 2027', 'Open to students from South Africa. Deadline 1 March 2027.')
+        row, why = d.analyse(h2, 'https://zeta.org/s', self.ctx(region='abroad'), TODAY)
+        self.assertIsNone(why)
+        self.assertEqual(row['region'], 'abroad')
+
+    def test_stale_years(self):
+        h = page('Old Bursary', 'South African students. The 2019 and 2021 intake was great.')
+        self.assertEqual(d.analyse(h, 'https://x.za/o', self.ctx(), TODAY)[1], 'page only mentions past years')
+
+    def test_search_result_needs_a_current_signal(self):
+        h = page('Plain Bursary', 'South African students may apply to this bursary at any time.')
+        self.assertEqual(d.analyse(h, 'https://x.za/p', self.ctx(needs_signal=True), TODAY)[1], 'undated and no current-year signal')
+        self.assertIsNone(d.analyse(h, 'https://x.za/p', self.ctx(), TODAY)[1])   # trusted source: undated is fine
+
+    def test_many_links_means_index_page(self):
+        links = ''.join('<a href="/bursary-%d">b</a>' % i for i in range(30))
+        h = page('Acme Bursary List', 'South Africa apply') .replace('</body>', links + '</body>')
+        self.assertEqual(d.analyse(h, 'https://x.za/l', self.ctx(), TODAY)[1], 'looks like a list of many bursaries')
+
+    def test_too_little_text(self):
+        self.assertIn('too little', d.analyse('<html><title>x</title></html>', 'https://x.za/a', self.ctx(), TODAY)[1])
+
+
+class FakeDb:
+    def __init__(self, opps=(), found=()):
+        self.opps, self.found, self.published, self.logged = list(opps), list(found), [], []
+    def get(self, path):
+        if path.startswith('bursary_opportunities'):
+            return self.opps
+        if path.startswith('bursary_discoveries'):
+            return self.found
+        if path.startswith('cr_extraction_log'):
+            return []
+        return []
+    def rpc_publish(self, row):
+        self.published.append(row)
+        return 'added'
+    def post(self, path, data, prefer=''):
+        self.logged.append((path, data))
+        return []
+
+
+class EndToEnd(unittest.TestCase):
+    def setUp(self):
+        self.pages = {
+            'https://acme.co.za/bursary': GOOD,
+            'https://dupe.co.za/b': GOOD,                     # same title as the first
+            'https://old.co.za/b': page('Old Bursary', 'South African. Closing date: 1 March 2020. Apply.'),
+            'https://listed.co.za/b': page('Listed Bursary', 'South Africa closing date 1 March 2027'),
+        }
+        def fetch(url, hosts):
+            if url.endswith('/robots.txt'):
+                raise __import__('urllib.error').error.HTTPError(url, 404, 'nf', {}, None)
+            if url not in self.pages:
+                raise c.CheckError('unreachable')
+            return self.pages[url], url
+        self.fetch = fetch
+        self.logs = []
+        def search(key, q, depth, plan):
+            return [{'url': 'https://acme.co.za/bursary'}, {'url': 'https://www.scholarshipset.com/x'},
+                    {'url': 'https://dupe.co.za/b'}, {'url': 'https://random.com/x'}, {'url': 'https://old.co.za/b'},
+                    {'url': 'https://listed.co.za/b'}, {'url': 'http://insecure.za/x'}]
+        self.search = search
+
+    def go(self, db, key='k', dry=False):
+        return d.run(db, PLAN, key, today=TODAY, mode='weekly', dry_run=dry, fetch=self.fetch, search=self.search,
+                     sleep=lambda s: None, log=self.logs.append)
+
+    def test_adds_only_the_good_new_page(self):
+        db = FakeDb(opps=[{'official_url': 'https://listed.co.za/b/', 'title': 'Listed Bursary'}])
+        added = self.go(db)
+        self.assertEqual([r['official_url'] for r in db.published], ['https://acme.co.za/bursary'])
+        self.assertEqual(len(added), 1)
+
+    def test_dry_run_publishes_nothing(self):
+        db = FakeDb()
+        added = self.go(db, dry=True)
+        self.assertEqual(db.published, [])
+        self.assertEqual(sorted(r['title'] for r in added), ['Acme Engineering Bursary 2027', 'Listed Bursary'])  # duplicate title dropped
+
+    def test_no_key_skips_search_but_reads_checker_finds(self):
+        db = FakeDb(found=[{'id': 'd1', 'url': 'https://acme.co.za/bursary', 'title': 't', 'source_key': 'x'}])
+        self.go(db, key='')
+        self.assertTrue(any('TAVILY_API_KEY is not set' in l for l in self.logs))
+        self.assertEqual(len(db.published), 1)
+        self.assertEqual(db.published[0]['discovery_url'], 'https://acme.co.za/bursary')
+        self.assertTrue(any(p.startswith('cr_extraction_log') for p, _ in db.logged))
+
+    def test_auto_publish_off_publishes_nothing(self):
+        import os
+        os.environ['AUTO_PUBLISH'] = 'false'
+        try:
+            db = FakeDb()
+            self.go(db)
+        finally:
+            del os.environ['AUTO_PUBLISH']
+        self.assertEqual(db.published, [])
+
+    def test_search_failure_does_not_crash(self):
+        def boom(*a, **k):
+            raise c.CheckError('Search HTTP 432')
+        db = FakeDb()
+        d.run(db, PLAN, 'k', today=TODAY, mode='weekly', fetch=self.fetch, search=boom, sleep=lambda s: None, log=self.logs.append)
+        self.assertTrue(any('Search failed' in l for l in self.logs))
+
+    def test_max_new_cap(self):
+        old = d.MAX_NEW
+        d.MAX_NEW = 0
+        try:
+            db = FakeDb()
+            self.go(db)
+        finally:
+            d.MAX_NEW = old
+        self.assertEqual(db.published, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
