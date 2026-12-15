@@ -144,6 +144,24 @@ class FakeDb:
         return []
 
 
+class Robust(unittest.TestCase):
+    def test_clean_url_encodes_spaces(self):
+        self.assertEqual(d.clean_url('https://a.za/news/8th Annual - Scholarship'), 'https://a.za/news/8th%20Annual%20-%20Scholarship')
+        self.assertEqual(d.clean_url('https://a.za/a%20b?x=1&y=2'), 'https://a.za/a%20b?x=1&y=2')
+
+    def test_unexpected_error_skips_page_not_run(self):
+        import http.client
+        def fetch(url, hosts):
+            if url.endswith('/robots.txt'):
+                raise __import__('urllib.error').error.HTTPError(url, 404, 'nf', {}, None)
+            raise http.client.InvalidURL('bad')
+        db = FakeDb(found=[{'id': 'd1', 'url': 'https://a.za/x y', 'title': 't', 'source_key': 'k'}])
+        logs = []
+        d.run(db, PLAN, '', today=TODAY, mode='weekly', fetch=fetch, sleep=lambda s: None, log=logs.append)
+        self.assertTrue(any('skip' in l and 'InvalidURL' in l for l in logs))
+        self.assertTrue(any(l.startswith('Done:') for l in logs))
+
+
 class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.pages = {

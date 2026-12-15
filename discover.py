@@ -19,7 +19,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 
 import checker as c
@@ -116,6 +116,11 @@ def host_trusted(host, plan):
     if any(host == t or host.endswith('.' + t) for t in plan.get('trusted_hosts', [])):
         return True
     return host.endswith(tuple(plan.get('trusted_suffixes', []))) or '.ac.' in host
+
+
+def clean_url(url):
+    """Encode spaces and other unsafe characters so a link with a space in it cannot crash the fetch."""
+    return quote(url.strip(), safe=":/?#[]@!$&'()*+,;=%~-._")
 
 
 def key_of(url):
@@ -285,7 +290,7 @@ def collect(plan, today, mode, db, key, log, search=tavily):
 
     def add(url, ctx):
         try:
-            u = c.canonical_url(url)
+            u = c.canonical_url(clean_url(url))
         except (ValueError, TypeError):
             return
         if u in seen:
@@ -376,8 +381,10 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
                     if res == 'added':
                         added.append(row)
                         titles.add(norm_title(row['title']))
-        except (c.CheckError, HTTPError, URLError, ValueError, OSError) as e:
-            outcome = 'skip: ' + (str(e)[:80] if isinstance(e, c.CheckError) else c.safe_error(e)[:80])
+        except c.CheckError as e:
+            outcome = 'skip: ' + str(e)[:80]
+        except Exception as e:  # one bad page must never stop the whole run
+            outcome = 'skip: error (%s)' % type(e).__name__
         counts[outcome.split(':')[0]] = counts.get(outcome.split(':')[0], 0) + 1
         log('%-9s %s%s' % (outcome.split(':')[0], url[:110], '' if not outcome.startswith('skip') else '  (' + outcome[6:] + ')'))
         if can_log and ctx.get('discovery_id') and not dry_run:
