@@ -44,6 +44,9 @@ RELEVANT = re.compile(r'bursar|scholarship|fellowship|stipend|funding', re.I)
 GENERIC_TITLES = {'bursaries', 'bursary', 'scholarships', 'scholarship', 'contact us', 'contact', 'home', 'financial aid',
                   'student funding', 'funding', 'external bursaries', 'external bursary opportunities', 'payable fees', 'apply now',
                   'careers', 'students', 'graduates', 'bursary applications', 'apply'}
+NEWS_PATH = re.compile(r'/(news|blog|blogs|articles?|events?|press|stories|media-releases?)/', re.I)
+NEWS_TITLE = re.compile(r'conference|\bwinners?\b|awarded|alumnus|alumni|graduation|congratulat|\bhosts?\b|celebrat|ceremony|webinar|workshop', re.I)
+NOT_STUDENTS = re.compile(r'\b(workers|employees|staff)\b', re.I)
 SA_WORDS = re.compile(r'south africa|south african|\bsa citizens?\b', re.I)
 OPEN_ABROAD = re.compile(r'south africa|south african|african|all nationalit|any nationalit|international students|developing countr|low- and middle|commonwealth', re.I)
 FIELD_RULES = {
@@ -154,7 +157,7 @@ def queries_for(plan, mode, today):
 class Head(c.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.title, self.h1, self.meta, self.site = '', '', '', ''
+        self.title, self.h1, self.meta, self.site, self.og_type = '', '', '', '', ''
         self._in = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -164,6 +167,8 @@ class Head(c.HTMLParser):
             name = (a.get('name') or a.get('property') or '').lower()
             if name in ('description', 'og:description') and not self.meta:
                 self.meta = a.get('content') or ''
+            if name == 'og:type':
+                self.og_type = (a.get('content') or '').lower()
             if name == 'og:site_name':
                 self.site = a.get('content') or ''
     def handle_endtag(self, tag):
@@ -200,6 +205,10 @@ def analyse(html, url, ctx, today):
                 provider = provider or last
                 title = first
     title = title[:140].strip()
+    if NEWS_PATH.search(urlsplit(url).path) or head.og_type == 'article' or NEWS_TITLE.search(title):
+        return None, 'news or event page, not a listing'
+    if NOT_STUDENTS.search(title):
+        return None, 'for workers or staff, not students'
     if len(title) < 6 or title.lower() in GENERIC_TITLES or norm_title(title) in {norm_title(g) for g in GENERIC_TITLES}:
         return None, 'generic or missing title'
     if not (RELEVANT.search(title) or RELEVANT.search(page_title)):
@@ -298,18 +307,21 @@ def collect(plan, today, mode, db, key, log, search=tavily):
         seen.add(u)
         cands.append((u, ctx))
 
+    def add_finds():
+        try:
+            found = db.get('bursary_discoveries?select=id,url,title,source_key&tier=eq.official&status=eq.pending_review'
+                           '&opportunity_id=is.null&order=first_discovered_at.asc&limit=1000')
+        except c.CheckError as e:
+            log('Could not read the checker finds: %s' % e)
+            found = []
+        for r in found:
+            add(r['url'], {'region': 'south_africa', 'trusted': True, 'discovery_id': r['id'], 'discovery_url': r['url']})
+
     for s in plan.get('seeds', []):
         add(s['url'], {'region': s.get('region', 'abroad'), 'kind': s.get('kind'), 'provider': s.get('provider'), 'trusted': True})
-    try:
-        found = db.get('bursary_discoveries?select=id,url,title,source_key&tier=eq.official&status=eq.pending_review'
-                       '&opportunity_id=is.null&order=first_discovered_at.asc&limit=1000')
-    except c.CheckError as e:
-        log('Could not read the checker finds: %s' % e)
-        found = []
-    for r in found:
-        add(r['url'], {'region': 'south_africa', 'trusted': True, 'discovery_id': r['id'], 'discovery_url': r['url']})
     if not key:
         log('TAVILY_API_KEY is not set: skipping web search (seeds and checker finds still run).')
+        add_finds()
         return cands
     depth = 'advanced' if mode == 'monthly' else 'basic'
     spent = 0
@@ -325,7 +337,8 @@ def collect(plan, today, mode, db, key, log, search=tavily):
             if host_blocked(host, plan['blocked_domains']) or not host_trusted(host, plan):
                 continue
             add(r['url'], {'region': q['region'], 'needs_signal': True})
-    log('Search used about %d credits this run (free plan: 1,000 a month).' % spent)
+    log('Search used about %d credits this run (free plan: 1,000 a month). %d usable web results.' % (spent, sum(1 for _, x in cands if x.get('needs_signal'))))
+    add_finds()
     return cands
 
 
@@ -351,12 +364,16 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
         can_log = True
     except c.CheckError:
         tried, can_log = set(), False
-    added, counts, fetched, robots = [], {}, 0, {}
+    added, counts, fetched, robots, silent = [], {}, 0, {}, 0
     for url, ctx in cands:
         if len(added) >= MAX_NEW or fetched >= MAX_FETCH:
             log('Run limit reached (new %d, pages read %d).' % (len(added), fetched))
             break
         if key_of(url) in existing or ctx.get('discovery_id') in tried:
+            silent += 1
+            continue
+        if urlsplit(url).path.lower().endswith('.pdf'):
+            counts['skip'] = counts.get('skip', 0) + 1
             continue
         fetched += 1
         outcome = None
@@ -394,6 +411,7 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
                     'model': 'rules'}, 'resolution=merge-duplicates,return=minimal')
             except c.CheckError:
                 pass
+    log('Not re-read: %d already listed or tried recently. PDFs are skipped (they need manual review).' % silent)
     log('Done: %d pages read, %d %s. Outcomes: %s' % (fetched, len(added), 'would be added' if (dry_run or not auto) else 'added as Potential', counts))
     return added
 

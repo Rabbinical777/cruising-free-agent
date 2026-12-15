@@ -144,6 +144,30 @@ class FakeDb:
         return []
 
 
+class NewsRules(unittest.TestCase):
+    def test_news_path_and_title_rejected(self):
+        h = page('Alumnus awarded prestigious Rhodes Scholarship', 'South African student. Apply by 1 March 2027.')
+        self.assertEqual(d.analyse(h, 'https://x.ac.za/news/alumnus', {'region': 'south_africa'}, TODAY)[1], 'news or event page, not a listing')
+        h2 = page('Acme Bursary 2027', 'South African. Closing 1 March 2027. Apply.')
+        self.assertEqual(d.analyse(h2, 'https://x.ac.za/news/acme-bursary', {'region': 'south_africa'}, TODAY)[1], 'news or event page, not a listing')
+        self.assertIsNone(d.analyse(h2, 'https://x.ac.za/newsroom/acme-bursary', {'region': 'south_africa'}, TODAY)[1])
+
+    def test_og_article_rejected(self):
+        h = page('Acme Bursary 2027', 'South African. Closing 1 March 2027. Apply.', '<meta property="og:type" content="article">')
+        self.assertEqual(d.analyse(h, 'https://x.za/p', {'region': 'south_africa'}, TODAY)[1], 'news or event page, not a listing')
+
+    def test_workers_rejected(self):
+        h = page('Bursaries for workers 2027', 'South African. Closing 1 March 2027. Apply.')
+        self.assertEqual(d.analyse(h, 'https://x.za/w', {'region': 'south_africa'}, TODAY)[1], 'for workers or staff, not students')
+        h2 = page('Unemployed bursary 2027', 'South African. Closing 1 March 2027. Apply.')
+        self.assertIsNone(d.analyse(h2, 'https://x.za/u', {'region': 'south_africa'}, TODAY)[1])
+
+    def test_search_results_read_before_checker_finds(self):
+        db = FakeDb(found=[{'id': 'd1', 'url': 'https://found.za/a', 'title': 't', 'source_key': 'k'}])
+        got = d.collect(PLAN, TODAY, 'weekly', db, 'k', lambda m: None, search=lambda *a: [{'url': 'https://web.za/b'}])
+        self.assertEqual([u for u, _ in got], ['https://web.za/b', 'https://found.za/a'])
+
+
 class Robust(unittest.TestCase):
     def test_clean_url_encodes_spaces(self):
         self.assertEqual(d.clean_url('https://a.za/news/8th Annual - Scholarship'), 'https://a.za/news/8th%20Annual%20-%20Scholarship')
