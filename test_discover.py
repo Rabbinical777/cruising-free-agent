@@ -197,6 +197,23 @@ class Leads(unittest.TestCase):
         self.assertEqual([r['official_url'] for r in db.published], ['https://www.sasol.com/bursary-2027'])
 
 
+class MoreLeads(unittest.TestCase):
+    def test_empty_attributes_do_not_crash(self):
+        html = '<a href title>Bursary</a><a href="https://x.za/b" title aria-label>Apply here for the bursary</a>'
+        got = d.outbound_funder_links(html, 'https://allbursaries.co.za/a', dict(PLAN, trusted_hosts=['x.za']))
+        self.assertEqual(got, ['https://x.za/b'])
+
+    def test_unknown_company_site_followed_but_aggregators_not(self):
+        html = '<a href="https://www.sarb.co.za/bursary">Apply here</a><a href="https://studybursaryhub.com/x">apply bursary</a><a href="https://goseta.co.za/b">bursary</a>'
+        got = d.outbound_funder_links(html, 'https://allbursaries.co.za/a', PLAN)
+        self.assertEqual(got, ['https://www.sarb.co.za/bursary', 'https://goseta.co.za/b'])
+
+    def test_aggregator_text_rejected_when_from_lead(self):
+        h = page('Acme Bursary 2027', 'South African. Closing 1 March 2027. Apply. Leave a reply. Related posts.')
+        self.assertEqual(d.analyse(h, 'https://acme-co.com/b', {'region': 'south_africa', 'from_lead': True}, TODAY)[1], 'reads like an aggregator, not the funder')
+        self.assertIsNone(d.analyse(h, 'https://acme-co.com/b', {'region': 'south_africa'}, TODAY)[1])
+
+
 class Robust(unittest.TestCase):
     def test_clean_url_encodes_spaces(self):
         self.assertEqual(d.clean_url('https://a.za/news/8th Annual - Scholarship'), 'https://a.za/news/8th%20Annual%20-%20Scholarship')
