@@ -1,32 +1,139 @@
 {
   "note": "Edit this file to change what the agent searches. {year} becomes next intake year automatically. region = where the student studies.",
   "queries": [
-    {"q": "bursary {year} South Africa applications open", "region": "south_africa"},
-    {"q": "bursary applications close {year} South African students", "region": "south_africa"},
-    {"q": "scholarship {year} South African citizens apply", "region": "south_africa"},
-    {"q": "fully funded scholarship South Africans study abroad {year}", "region": "abroad"},
-    {"q": "postgraduate bursary honours masters South Africa {year}", "region": "south_africa"},
-    {"q": "SETA bursary {year} applications", "region": "south_africa"},
-    {"q": "TVET college bursary {year} South Africa", "region": "south_africa"},
-    {"q": "engineering IT medicine accounting bursary South Africa {year}", "region": "south_africa"},
-    {"q": "Mastercard Foundation scholars programme {year} South Africa", "region": "south_africa"},
-    {"q": "Commonwealth Chevening Fulbright DAAD scholarship South Africa {year}", "region": "abroad"}
+    {
+      "q": "bursary {year} South Africa applications open",
+      "region": "south_africa"
+    },
+    {
+      "q": "bursary applications close {year} South African students",
+      "region": "south_africa"
+    },
+    {
+      "q": "scholarship {year} South African citizens apply",
+      "region": "south_africa"
+    },
+    {
+      "q": "fully funded scholarship South Africans study abroad {year}",
+      "region": "abroad"
+    },
+    {
+      "q": "postgraduate bursary honours masters South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "SETA bursary {year} applications",
+      "region": "south_africa"
+    },
+    {
+      "q": "TVET college bursary {year} South Africa",
+      "region": "south_africa"
+    },
+    {
+      "q": "engineering IT medicine accounting bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "Mastercard Foundation scholars programme {year} South Africa",
+      "region": "south_africa"
+    },
+    {
+      "q": "Commonwealth Chevening Fulbright DAAD scholarship South Africa {year}",
+      "region": "abroad"
+    }
   ],
   "daily_queries": 2,
   "max_results": 10,
   "seeds": [
-    {"url": "https://www.chevening.org/scholarship/south-africa/", "region": "abroad", "kind": "scholarship", "provider": "Chevening (UK Government)"},
-    {"url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/", "region": "abroad", "kind": "scholarship", "provider": "Rhodes Trust"},
-    {"url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/", "region": "abroad", "kind": "scholarship", "provider": "Commonwealth Scholarship Commission"}
+    {
+      "url": "https://www.chevening.org/scholarship/south-africa/",
+      "region": "abroad",
+      "kind": "scholarship",
+      "provider": "Chevening (UK Government)"
+    },
+    {
+      "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+      "region": "abroad",
+      "kind": "scholarship",
+      "provider": "Rhodes Trust"
+    },
+    {
+      "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+      "region": "abroad",
+      "kind": "scholarship",
+      "provider": "Commonwealth Scholarship Commission"
+    }
   ],
   "blocked_domains": [
-    "careerwise.co.za", "scholarshipset.com", "scholarshiptab.com", "afterschoolafrica.com", "briefly.co.za",
-    "scholars4dev.com", "opportunitydesk.org", "opportunitiesforafricans.com", "fundsforngos.org", "fundsforngos.org",
-    "studyportals.com", "globalscholarships.com", "scholarshipdb.net", "scholarship-positions.com",
-    "facebook.com", "linkedin.com", "youtube.com", "x.com", "twitter.com", "instagram.com", "tiktok.com",
-    "reddit.com", "quora.com", "pinterest.com", "medium.com", "news24.com", "iol.co.za", "mybroadband.co.za",
-    "za.indeed.com", "indeed.com", "pnet.co.za", "gumtree.co.za", "wikipedia.org", "google.com"
+    "careerwise.co.za",
+    "scholarshipset.com",
+    "scholarshiptab.com",
+    "afterschoolafrica.com",
+    "briefly.co.za",
+    "scholars4dev.com",
+    "opportunitydesk.org",
+    "opportunitiesforafricans.com",
+    "fundsforngos.org",
+    "fundsforngos.org",
+    "studyportals.com",
+    "globalscholarships.com",
+    "scholarshipdb.net",
+    "scholarship-positions.com",
+    "facebook.com",
+    "linkedin.com",
+    "youtube.com",
+    "x.com",
+    "twitter.com",
+    "instagram.com",
+    "tiktok.com",
+    "reddit.com",
+    "quora.com",
+    "pinterest.com",
+    "medium.com",
+    "news24.com",
+    "iol.co.za",
+    "mybroadband.co.za",
+    "za.indeed.com",
+    "indeed.com",
+    "pnet.co.za",
+    "gumtree.co.za",
+    "wikipedia.org",
+    "google.com"
   ],
-  "trusted_suffixes": [".za", ".gov", ".edu", ".org", ".int", ".eu", ".ac.uk", ".gov.uk", ".ac.nz", ".edu.au", ".gov.au"],
-  "trusted_hosts": ["vodacom.com", "sasol.com", "nedbank.co.za", "standardbank.com", "absa.africa", "harmony.co.za"]
+  "trusted_hosts": [
+    "absa.africa",
+    "allangrayorbis.org",
+    "anglogoldashanti.com",
+    "capitecbank.co.za",
+    "discovery.co.za",
+    "eskom.co.za",
+    "exxaro.com",
+    "fnb.co.za",
+    "harmony.co.za",
+    "idc.co.za",
+    "implats.co.za",
+    "isfap.org.za",
+    "kumba.co.za",
+    "mastercardfdn.org",
+    "mercedes-benz.co.za",
+    "momentum.co.za",
+    "mtn.com",
+    "nedbank.co.za",
+    "nsfas.org.za",
+    "oldmutual.co.za",
+    "pps.co.za",
+    "saica.org.za",
+    "sanlam.com",
+    "sanral.co.za",
+    "sasol.com",
+    "sasria.co.za",
+    "sibanyestillwater.com",
+    "standardbank.com",
+    "telkom.co.za",
+    "thuthuka.org.za",
+    "transnet.net",
+    "vodacom.com",
+    "vw.co.za",
+    "woolworths.co.za"
+  ]
 }

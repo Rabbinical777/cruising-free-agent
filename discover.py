@@ -29,6 +29,7 @@ ROOT = c.ROOT
 SEARCH_URL = 'https://api.tavily.com/search'
 MAX_NEW = int(os.environ.get('DISCOVER_MAX_NEW', '25'))
 MAX_FETCH = int(os.environ.get('DISCOVER_MAX_FETCH', '80'))
+MAX_LEADS = int(os.environ.get('DISCOVER_MAX_LEADS', '15'))
 RETRY_AFTER_DAYS = 14
 
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -114,11 +115,62 @@ def host_blocked(host, blocked):
     return any(host == b or host.endswith('.' + b) for b in blocked)
 
 
-def host_trusted(host, plan):
+AGGREGATOR_WORDS = re.compile(r'bursar|scholar|opportunit|edup|edufund|career|grads|vacanc|jobs|apply|portal|mzansi|mzanzi|hub|youth|learn|study|nextstep|funds|blog|guide|news|ibursar|fundi', re.I)
+OFFICIAL_SUFFIXES = ('.ac.za', '.gov.za', '.gov', '.edu', '.int', '.ac.uk', '.gov.uk', '.edu.au', '.gov.au', '.ac.nz', '.govt.nz')
+SETA_HOST = re.compile(r'(^|\.)([a-z]*seta|seta-sa|mqa)\.(org|co)\.za$', re.I)
+
+
+def host_class(host, plan):
+    """'official' = the funder's own kind of site, 'lead' = a site that only lists other sites' bursaries, 'drop' = ignore."""
     host = (host or '').lower()
+    if host_blocked(host, plan.get('blocked_domains', [])):
+        return 'drop'
+    if host.endswith(OFFICIAL_SUFFIXES):
+        return 'official'
     if any(host == t or host.endswith('.' + t) for t in plan.get('trusted_hosts', [])):
-        return True
-    return host.endswith(tuple(plan.get('trusted_suffixes', []))) or '.ac.' in host
+        return 'official'
+    if AGGREGATOR_WORDS.search(host.replace('www.', '', 1).split('.')[0]) and not SETA_HOST.search(host):
+        return 'lead'
+    if SETA_HOST.search(host) or host.endswith(('.org.za', '.org', '.eu')):
+        return 'official'
+    return 'lead'   # unknown commercial site: never listed, only mined for links to funders
+
+
+def host_trusted(host, plan):
+    return host_class(host, plan) == 'official'
+
+
+def outbound_funder_links(html, base, plan, limit=5):
+    """Links on a lead page that go to a funder's own site and look like 'apply' or bursary links."""
+    from urllib.parse import urljoin
+    p = c.Links()
+    try:
+        p.feed(html)
+    except Exception:
+        return []
+    base_host = urlsplit(base).hostname
+    out, seen = [], set()
+    for href, text in p.links:
+        if not href or href.startswith(('#', 'mailto:', 'tel:', 'javascript:')):
+            continue
+        try:
+            u = c.canonical_url(clean_url(urljoin(base, href)))
+        except (ValueError, TypeError):
+            continue
+        host = urlsplit(u).hostname
+        if not host or host == base_host or host_class(host, plan) != 'official':
+            continue
+        if urlsplit(u).path.lower().endswith('.pdf'):
+            continue
+        if not re.search(r'bursar|scholarship|appl|official|website|funding', href + ' ' + text, re.I):
+            continue
+        k = u.rstrip('/')
+        if k not in seen:
+            seen.add(k)
+            out.append(u)
+        if len(out) >= limit:
+            break
+    return out
 
 
 def clean_url(url):
@@ -205,7 +257,7 @@ def analyse(html, url, ctx, today):
                 provider = provider or last
                 title = first
     title = title[:140].strip()
-    if NEWS_PATH.search(urlsplit(url).path) or head.og_type == 'article' or NEWS_TITLE.search(title):
+    if NEWS_PATH.search(urlsplit(url).path) or NEWS_TITLE.search(title):
         return None, 'news or event page, not a listing'
     if NOT_STUDENTS.search(title):
         return None, 'for workers or staff, not students'
@@ -334,10 +386,11 @@ def collect(plan, today, mode, db, key, log, search=tavily):
         spent += 2 if depth == 'advanced' else 1
         for r in results:
             host = urlsplit(r.get('url') or '').hostname or ''
-            if host_blocked(host, plan['blocked_domains']) or not host_trusted(host, plan):
+            cls = host_class(host, plan)
+            if cls == 'drop':
                 continue
-            add(r['url'], {'region': q['region'], 'needs_signal': True})
-    log('Search used about %d credits this run (free plan: 1,000 a month). %d usable web results.' % (spent, sum(1 for _, x in cands if x.get('needs_signal'))))
+            add(r['url'], {'region': q['region'], 'needs_signal': True, 'lead': cls == 'lead'})
+    log('Search used about %d credits this run (free plan: 1,000 a month). Web results: %d funder pages, %d aggregator leads.' % (spent, sum(1 for _, x in cands if x.get('needs_signal') and not x.get('lead')), sum(1 for _, x in cands if x.get('lead'))))
     add_finds()
     return cands
 
@@ -365,7 +418,12 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
     except c.CheckError:
         tried, can_log = set(), False
     added, counts, fetched, robots, silent = [], {}, 0, {}, 0
-    for url, ctx in cands:
+    queued = {key_of(u) for u, _ in cands}
+    leads_read = 0
+    i = 0
+    while i < len(cands):
+        url, ctx = cands[i]
+        i += 1
         if len(added) >= MAX_NEW or fetched >= MAX_FETCH:
             log('Run limit reached (new %d, pages read %d).' % (len(added), fetched))
             break
@@ -375,12 +433,21 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
         if urlsplit(url).path.lower().endswith('.pdf'):
             counts['skip'] = counts.get('skip', 0) + 1
             continue
+        if ctx.get('lead') and leads_read >= MAX_LEADS:
+            continue
         fetched += 1
         outcome = None
         try:
             html, final = read_candidate(url, robots, fetch=fetch, sleep=sleep)
             final = c.canonical_url(final)
-            if key_of(final) in existing:
+            if ctx.get('lead'):
+                leads_read += 1
+                links = [u for u in outbound_funder_links(html, final, plan) if key_of(u) not in queued and key_of(u) not in existing]
+                for u in links:
+                    queued.add(key_of(u))
+                    cands.insert(i, (u, {'region': ctx.get('region', 'south_africa'), 'needs_signal': True}))
+                outcome = 'lead: %d funder links' % len(links)
+            elif key_of(final) in existing:
                 outcome = 'skip: already listed'
             else:
                 row, reason = analyse(html, final, ctx, today)

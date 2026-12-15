@@ -5,8 +5,8 @@ import checker as c
 import discover as d
 
 TODAY = date(2026, 12, 14)
-PLAN = {'blocked_domains': ['scholarshipset.com', 'facebook.com'], 'trusted_suffixes': ['.za', '.org', '.gov'],
-        'trusted_hosts': ['vodacom.com'], 'daily_queries': 2, 'max_results': 10,
+PLAN = {'blocked_domains': ['scholarshipset.com', 'facebook.com'],
+        'trusted_hosts': ['vodacom.com', 'acme.co.za', 'dupe.co.za', 'old.co.za', 'listed.co.za', 'found.za', 'web.za', 'a.za', 'x.za'], 'daily_queries': 2, 'max_results': 10,
         'queries': [{'q': 'bursary {year} a', 'region': 'south_africa'}, {'q': 'bursary {year} b', 'region': 'south_africa'},
                     {'q': 'scholarship {year} abroad', 'region': 'abroad'}], 'seeds': []}
 
@@ -53,6 +53,11 @@ class Rules(unittest.TestCase):
         self.assertTrue(d.host_trusted('x.ac.za', PLAN))
         self.assertTrue(d.host_trusted('www.vodacom.com', PLAN))
         self.assertFalse(d.host_trusted('random-bursaries.com', PLAN))
+        for agg in ('allbursaries.co.za', 'www.edupstairs.org', 'setabursaries.co.za', 'grads24.co.za', 'bursariesmzanzi.co.za', 'unknownbusiness.co.za'):
+            self.assertEqual(d.host_class(agg, PLAN), 'lead', agg)
+        for ok in ('goseta.co.za', 'bankseta.org.za', 'www.mqa.org.za', 'chevening.org', 'www.dhet.gov.za', 'cambridgetrust.org'):
+            self.assertEqual(d.host_class(ok, PLAN), 'official', ok)
+        self.assertEqual(d.host_class('www.scholarshipset.com', PLAN), 'drop')
 
     def test_mode(self):
         self.assertEqual(d.mode_for(date(2026, 12, 1)), 'monthly')
@@ -152,9 +157,9 @@ class NewsRules(unittest.TestCase):
         self.assertEqual(d.analyse(h2, 'https://x.ac.za/news/acme-bursary', {'region': 'south_africa'}, TODAY)[1], 'news or event page, not a listing')
         self.assertIsNone(d.analyse(h2, 'https://x.ac.za/newsroom/acme-bursary', {'region': 'south_africa'}, TODAY)[1])
 
-    def test_og_article_rejected(self):
+    def test_og_article_is_not_news(self):
         h = page('Acme Bursary 2027', 'South African. Closing 1 March 2027. Apply.', '<meta property="og:type" content="article">')
-        self.assertEqual(d.analyse(h, 'https://x.za/p', {'region': 'south_africa'}, TODAY)[1], 'news or event page, not a listing')
+        self.assertIsNone(d.analyse(h, 'https://x.za/p', {'region': 'south_africa'}, TODAY)[1])
 
     def test_workers_rejected(self):
         h = page('Bursaries for workers 2027', 'South African. Closing 1 March 2027. Apply.')
@@ -166,6 +171,30 @@ class NewsRules(unittest.TestCase):
         db = FakeDb(found=[{'id': 'd1', 'url': 'https://found.za/a', 'title': 't', 'source_key': 'k'}])
         got = d.collect(PLAN, TODAY, 'weekly', db, 'k', lambda m: None, search=lambda *a: [{'url': 'https://web.za/b'}])
         self.assertEqual([u for u, _ in got], ['https://web.za/b', 'https://found.za/a'])
+
+
+class Leads(unittest.TestCase):
+    def test_outbound_links_only_to_funders(self):
+        html = ('<a href="https://www.sasol.com/bursaries">Apply here</a><a href="https://other-aggregator.co.za/x">bursary</a>'
+                '<a href="https://goseta.co.za/b.pdf">pdf bursary</a><a href="/local">bursary local</a>'
+                '<a href="https://nedbank.co.za/careers">Contact</a><a href="https://goseta.co.za/bursary-2027">Bursary 2027</a>')
+        plan = dict(PLAN, trusted_hosts=['sasol.com', 'nedbank.co.za'])
+        got = d.outbound_funder_links(html, 'https://allbursaries.co.za/a', plan)
+        self.assertEqual(got, ['https://www.sasol.com/bursaries', 'https://goseta.co.za/bursary-2027'])
+
+    def test_lead_pages_queue_funder_pages_and_are_never_listed(self):
+        lead = page('Sasol Bursary 2027', 'South Africa. Closing 1 March 2027. Apply.', '') .replace('</body>', '<a href="https://www.sasol.com/bursary-2027">Apply here</a></body>')
+        funder = GOOD.replace('Acme', 'Sasol')
+        pages = {'https://allbursaries.co.za/sasol': lead, 'https://www.sasol.com/bursary-2027': funder}
+        def fetch(url, hosts):
+            if url.endswith('/robots.txt'):
+                raise __import__('urllib.error').error.HTTPError(url, 404, 'nf', {}, None)
+            return pages[url], url
+        db = FakeDb()
+        plan = dict(PLAN, trusted_hosts=['sasol.com'])
+        d.run(db, plan, 'k', today=TODAY, mode='weekly', fetch=fetch, search=lambda *a: [{'url': 'https://allbursaries.co.za/sasol'}],
+              sleep=lambda s: None, log=lambda m: None)
+        self.assertEqual([r['official_url'] for r in db.published], ['https://www.sasol.com/bursary-2027'])
 
 
 class Robust(unittest.TestCase):
