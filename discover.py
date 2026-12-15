@@ -115,7 +115,7 @@ def host_blocked(host, blocked):
     return any(host == b or host.endswith('.' + b) for b in blocked)
 
 
-AGGREGATOR_WORDS = re.compile(r'bursar|scholar|opportunit|edup|edufund|career|grads|vacanc|jobs|apply|portal|mzansi|mzanzi|hub|youth|learn|study|nextstep|funds|blog|guide|news|ibursar|fundi', re.I)
+AGGREGATOR_WORDS = re.compile(r'aggregat|bursar|scholar|opportunit|edup|edufund|career|grads|vacanc|jobs|apply|portal|mzansi|mzanzi|hub|youth|learn|study|nextstep|funds|blog|guide|news|ibursar|fundi', re.I)
 OFFICIAL_SUFFIXES = ('.ac.za', '.gov.za', '.gov', '.edu', '.int', '.ac.uk', '.gov.uk', '.edu.au', '.gov.au', '.ac.nz', '.govt.nz')
 SETA_HOST = re.compile(r'(^|\.)([a-z]*seta|seta-sa|mqa)\.(org|co)\.za$', re.I)
 
@@ -134,6 +134,14 @@ def host_class(host, plan):
     if SETA_HOST.search(host) or host.endswith(('.org.za', '.org', '.eu')):
         return 'official'
     return 'lead'   # unknown commercial site: never listed, only mined for links to funders
+
+
+def host_is_unknown_company(host, plan):
+    """Not a known funder and not an obvious aggregator: could be a company's own site."""
+    host = (host or '').lower()
+    if host_class(host, plan) != 'lead' or host_blocked(host, plan.get('blocked_domains', [])):
+        return False
+    return not AGGREGATOR_WORDS.search(host.replace('www.', '', 1).split('.')[0])
 
 
 def host_trusted(host, plan):
@@ -158,7 +166,7 @@ def outbound_funder_links(html, base, plan, limit=5):
         except (ValueError, TypeError):
             continue
         host = urlsplit(u).hostname
-        if not host or host == base_host or host_class(host, plan) != 'official':
+        if not host or host == base_host or (host_class(host, plan) != 'official' and not host_is_unknown_company(host, plan)):
             continue
         if urlsplit(u).path.lower().endswith('.pdf'):
             continue
@@ -171,6 +179,9 @@ def outbound_funder_links(html, base, plan, limit=5):
         if len(out) >= limit:
             break
     return out
+
+
+AGGREGATOR_TEXT = re.compile(r'leave a reply|related posts|share this (post|article)|read also|not affiliated|disclaimer:|post a comment|all rights reserved by (?!the)', re.I)
 
 
 def clean_url(url):
@@ -271,6 +282,8 @@ def analyse(html, url, ctx, today):
     link_parser.feed(html)
     if sum(1 for h, _ in link_parser.links if h and re.search(r'bursar|scholarship', h, re.I)) > 25:
         return None, 'looks like a list of many bursaries'
+    if ctx.get('from_lead') and AGGREGATOR_TEXT.search(text):
+        return None, 'reads like an aggregator, not the funder'
     region = ctx.get('region', 'south_africa')
     if region == 'abroad':
         if not OPEN_ABROAD.search(text[:6000]):
@@ -445,8 +458,11 @@ def run(db, plan, key, today=None, mode=None, dry_run=False, fetch=None, search=
                 links = [u for u in outbound_funder_links(html, final, plan) if key_of(u) not in queued and key_of(u) not in existing]
                 for u in links:
                     queued.add(key_of(u))
-                    cands.insert(i, (u, {'region': ctx.get('region', 'south_africa'), 'needs_signal': True}))
+                    cands.insert(i, (u, {'region': ctx.get('region', 'south_africa'), 'needs_signal': True, 'from_lead': True}))
                 outcome = 'lead: %d funder links' % len(links)
+                log('%-9s %s  (%d funder links)' % ('lead', url[:110], len(links)))
+                counts['lead'] = counts.get('lead', 0) + 1
+                continue
             elif key_of(final) in existing:
                 outcome = 'skip: already listed'
             else:

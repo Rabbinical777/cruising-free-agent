@@ -108,9 +108,9 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'a':
-            self.current = [attrs.get('href', ''), [attrs.get('title', ''), attrs.get('aria-label', '')]]
+            self.current = [attrs.get('href') or '', [attrs.get('title') or '', attrs.get('aria-label') or '']]
         elif tag == 'img' and self.current is not None:
-            self.current[1].append(attrs.get('alt', ''))
+            self.current[1].append(attrs.get('alt') or '')
     def handle_data(self, data):
         if self.current is not None:
             self.current[1].append(data)
