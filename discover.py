@@ -168,7 +168,7 @@ def outbound_funder_links(html, base, plan, limit=5):
         host = urlsplit(u).hostname
         if not host or host == base_host or (host_class(host, plan) != 'official' and not host_is_unknown_company(host, plan)):
             continue
-        if urlsplit(u).path.lower().endswith('.pdf'):
+        if urlsplit(u).path.lower().endswith('.pdf') or SHARE_LINK.search(u):
             continue
         if not re.search(r'bursar|scholarship|appl|official|website|funding', href + ' ' + text, re.I):
             continue
@@ -181,6 +181,7 @@ def outbound_funder_links(html, base, plan, limit=5):
     return out
 
 
+SHARE_LINK = re.compile(r'/(share|sharer|send|intent|sharearticle)([/?.]|$)|[?&](text|u|url|link)=https?|share\\.php', re.I)
 AGGREGATOR_TEXT = re.compile(r'leave a reply|related posts|share this (post|article)|read also|not affiliated|disclaimer:|post a comment|all rights reserved by (?!the)', re.I)
 
 
