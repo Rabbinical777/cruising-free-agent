@@ -60,6 +60,16 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           REFRESH_FORCE: ${{ github.event_name == 'workflow_dispatch' && 'true' || '' }}
         run: python3 -u refresh.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Send reminder and digest emails
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
+          DIGEST_FORCE: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && 'true' || '' }}
+        run: python3 -u digest.py ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Keep scheduled runs switched on
         if: ${{ always() }}
         continue-on-error: true
