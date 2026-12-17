@@ -370,6 +370,8 @@ def collect(plan, today, mode, db, key, log, search=tavily):
             return
         if u in seen:
             return
+        if host_blocked(urlsplit(u).hostname, plan.get('blocked_domains', [])):
+            return   # social, form and file-sharing links are never a funder's own page
         seen.add(u)
         cands.append((u, ctx))
 
