@@ -214,6 +214,18 @@ class MoreLeads(unittest.TestCase):
         self.assertIsNone(d.analyse(h, 'https://acme-co.com/b', {'region': 'south_africa'}, TODAY)[1])
 
 
+class ShareLinks(unittest.TestCase):
+    def test_share_buttons_never_followed(self):
+        html = ('<a href="https://api.whatsapp.com/send?text=Bursary+2027&url=x">Share bursary</a>'
+                '<a href="https://t.me/share/url?url=https://a.za">bursary</a>'
+                '<a href="https://vk.com/share.php?url=https://a.za">bursary</a>'
+                '<a href="https://www.sarb.co.za/bursary">Apply here</a>'
+                '<a href="https://unknown-biz.co.za/share/bursary">share bursary</a>')
+        plan = dict(PLAN, blocked_domains=PLAN['blocked_domains'] + ['whatsapp.com', 't.me', 'vk.com'])
+        got = d.outbound_funder_links(html, 'https://allbursaries.co.za/a', plan)
+        self.assertEqual(got, ['https://www.sarb.co.za/bursary'])
+
+
 class Robust(unittest.TestCase):
     def test_clean_url_encodes_spaces(self):
         self.assertEqual(d.clean_url('https://a.za/news/8th Annual - Scholarship'), 'https://a.za/news/8th%20Annual%20-%20Scholarship')
