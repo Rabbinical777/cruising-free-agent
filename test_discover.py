@@ -226,6 +226,15 @@ class ShareLinks(unittest.TestCase):
         self.assertEqual(got, ['https://www.sarb.co.za/bursary'])
 
 
+class Blocked(unittest.TestCase):
+    def test_blocked_hosts_never_become_candidates(self):
+        plan = dict(PLAN, blocked_domains=['docs.google.com', 'forms.gle'], seeds=[{'url': 'https://docs.google.com/forms/d/e/abc/viewform', 'region': 'abroad'}])
+        db = FakeDb(found=[{'id': 'd1', 'url': 'https://forms.gle/xyz', 'title': 't', 'source_key': 'k'},
+                           {'id': 'd2', 'url': 'https://ok.za/b', 'title': 't', 'source_key': 'k'}])
+        got = d.collect(plan, TODAY, 'weekly', db, '', lambda m: None)
+        self.assertEqual([u for u, _ in got], ['https://ok.za/b'])
+
+
 class Robust(unittest.TestCase):
     def test_clean_url_encodes_spaces(self):
         self.assertEqual(d.clean_url('https://a.za/news/8th Annual - Scholarship'), 'https://a.za/news/8th%20Annual%20-%20Scholarship')
