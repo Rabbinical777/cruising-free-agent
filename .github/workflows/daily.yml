@@ -15,6 +15,7 @@ on:
         default: auto
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: cruising-free-checker
   cancel-in-progress: false
@@ -51,3 +52,17 @@ jobs:
           AUTO_PUBLISH: 'true'
           DISCOVER_MODE: ${{ inputs.mode != 'auto' && inputs.mode || '' }}
         run: python3 -u discover.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Weekly upkeep of Potential listings
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          REFRESH_FORCE: ${{ github.event_name == 'workflow_dispatch' && 'true' || '' }}
+        run: python3 -u refresh.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Keep scheduled runs switched on
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable daily.yml --repo "$GITHUB_REPOSITORY"
