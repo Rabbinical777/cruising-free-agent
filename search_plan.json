@@ -40,9 +40,125 @@
     {
       "q": "Commonwealth Chevening Fulbright DAAD scholarship South Africa {year}",
       "region": "abroad"
+    },
+    {
+      "q": "Grade 12 matric bursary applications {year} South Africa",
+      "region": "south_africa"
+    },
+    {
+      "q": "medicine nursing pharmacy bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "civil electrical mechanical chemical engineering bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "computer science information technology bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "chartered accountant CA accounting bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "law LLB bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "teaching education bursary South Africa {year} Funza Lushaka",
+      "region": "south_africa"
+    },
+    {
+      "q": "agriculture agricultural sciences bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "mining geology metallurgy bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "architecture construction quantity surveying built environment bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "actuarial science data science statistics bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "social work psychology bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "veterinary dentistry health sciences bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "bank insurance company bursary programme South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "mining company bursary programme {year} South Africa Sibanye Anglo Harmony Impala",
+      "region": "south_africa"
+    },
+    {
+      "q": "Eskom Transnet Sasol Telkom bursary programme {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "municipality municipal bursary {year} South Africa residents",
+      "region": "south_africa"
+    },
+    {
+      "q": "provincial department bursary {year} South Africa Limpopo Eastern Cape KwaZulu-Natal Gauteng",
+      "region": "south_africa"
+    },
+    {
+      "q": "university bursary undergraduate {year} apply funding office South Africa",
+      "region": "south_africa"
+    },
+    {
+      "q": "bursary for students with disabilities South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "bursary for women in STEM South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "bursary rural students orphans vulnerable learners South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "foundation trust bursary {year} South African students financial need",
+      "region": "south_africa"
+    },
+    {
+      "q": "NSFAS alternative student funding South Africa {year} loan",
+      "region": "south_africa"
+    },
+    {
+      "q": "creative arts music film design bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "maritime aviation pilot bursary South Africa {year}",
+      "region": "south_africa"
+    },
+    {
+      "q": "Mandela Rhodes Allan Gray Oppenheimer scholarship {year} South African students",
+      "region": "abroad"
+    },
+    {
+      "q": "Erasmus Mundus Australia Awards Gates Cambridge scholarship South Africans {year}",
+      "region": "abroad"
+    },
+    {
+      "q": "study in Germany Netherlands Canada scholarship South African applicants {year}",
+      "region": "abroad"
     }
   ],
-  "daily_queries": 2,
+  "daily_queries": 8,
   "max_results": 10,
   "seeds": [
     {

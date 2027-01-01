@@ -28,9 +28,9 @@ from extract import Rest, page_material  # noqa: F401  (page_material kept for p
 
 ROOT = c.ROOT
 SEARCH_URL = 'https://api.tavily.com/search'
-MAX_NEW = int(os.environ.get('DISCOVER_MAX_NEW', '25'))
-MAX_FETCH = int(os.environ.get('DISCOVER_MAX_FETCH', '80'))
-MAX_LEADS = int(os.environ.get('DISCOVER_MAX_LEADS', '15'))
+MAX_NEW = int(os.environ.get('DISCOVER_MAX_NEW', '40'))
+MAX_FETCH = int(os.environ.get('DISCOVER_MAX_FETCH', '160'))
+MAX_LEADS = int(os.environ.get('DISCOVER_MAX_LEADS', '25'))
 RETRY_AFTER_DAYS = 14
 
 MONTHS = {m: i + 1 for i, m in enumerate(
