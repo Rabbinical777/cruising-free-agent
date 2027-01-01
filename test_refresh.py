@@ -90,5 +90,17 @@ class Run(unittest.TestCase):
         self.assertTrue(any('REMOVED' in l for l in logs))
 
 
+class Requirements(unittest.TestCase):
+    TEXT = 'Grade 12 learners who are residents of Limpopo with a minimum APS of 26. Closes 28 February 2027.'
+
+    def test_fills_blank_requirements(self):
+        out = r.decide(item(deadline='2027-02-28'), self.TEXT, TODAY)
+        self.assertEqual(out, {'min_aps': 26, 'provinces': ['Limpopo'], 'grades': ['Grade 12', 'Matric completed']})
+
+    def test_never_replaces_a_value_already_there(self):
+        out = r.decide(item(deadline='2027-02-28', min_aps=30, provinces=['Gauteng'], grades=['Grade 11']), self.TEXT, TODAY)
+        self.assertEqual(out, {})
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -23,6 +23,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 
 import checker as c
+import requirements as req
 from extract import Rest, page_material  # noqa: F401  (page_material kept for parity with extract.py)
 
 ROOT = c.ROOT
@@ -316,6 +317,7 @@ def analyse(html, url, ctx, today):
         'closing_date': closing.isoformat() if closing else None, 'opens_note': opens,
         'fields_of_study': fields, 'description': (head.meta or '').strip()[:600] or None,
     }
+    row.update(req.extract(text))
     if ctx.get('discovery_url'):
         row['discovery_url'] = ctx['discovery_url']
     return row, None
