@@ -15,6 +15,7 @@ from urllib.error import HTTPError
 
 import checker as c
 import discover as d
+import requirements as req
 from extract import Rest
 
 MAX_ITEMS = int(os.environ.get('REFRESH_MAX', '150'))
@@ -38,6 +39,10 @@ def decide(item, text, today):
         note = d.annual_note(text)
         if note:
             change['opens_note'] = note
+    # Requirements the page states clearly. Only fills what is still empty, so a hand-entered value is never replaced.
+    for key, value in req.extract(text).items():
+        if not item.get(key):
+            change[key] = value
     return change
 
 
@@ -46,7 +51,7 @@ def run(db, today=None, dry_run=False, fetch=None, sleep=None, log=print):
     sleep = sleep or time.sleep
     today = today or datetime.now(timezone.utc).date()
     try:
-        items = db.get('cr_verified_items?select=item_id,title,official_url,deadline,opens_note&confidence=eq.potential'
+        items = db.get('cr_verified_items?select=item_id,title,official_url,deadline,opens_note,min_aps,provinces,grades&confidence=eq.potential'
                        '&official_url=not.is.null&order=checked_at.asc.nullsfirst&limit=%d' % MAX_ITEMS)
     except c.CheckError as e:
         log('Could not read listings (has 15-agent-maintenance.sql been run?): %s' % e)
