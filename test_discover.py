@@ -327,5 +327,38 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(db.published, [])
 
 
+class Titles(unittest.TestCase):
+    def test_tagline_becomes_the_name(self):
+        self.assertEqual(d.tidy_title('The Mandela Rhodes Scholarship is a life-changing leadership journey.'), 'The Mandela Rhodes Scholarship')
+
+    def test_keeps_the_funding_part_of_a_pipe_title(self):
+        self.assertEqual(d.tidy_title('Acme Engineering Bursary 2027 | Acme Mining'), 'Acme Engineering Bursary 2027')
+        self.assertEqual(d.tidy_title('Vodacom | Vodacom Foundation Bursary'), 'Vodacom Foundation Bursary')
+
+    def test_plain_names_are_untouched(self):
+        self.assertEqual(d.tidy_title('Ruth First Scholarship 2027'), 'Ruth First Scholarship 2027')
+
+    def test_long_sentence_without_a_fallback_is_rejected(self):
+        long = 'Apply now for the chance to receive funding that will change your life and the lives of everyone around you this year'
+        self.assertEqual(d.tidy_title(long, ''), '')
+
+    def test_long_title_falls_back_to_the_page_title(self):
+        long = 'Apply now for the chance to receive funding that will change your life and the lives of everyone around you this year'
+        self.assertEqual(d.tidy_title(long, 'Acme Bursary | Acme'), 'Acme Bursary')
+
+
+class NewsPages(unittest.TestCase):
+    def test_conference_and_launch_pages_are_not_listings(self):
+        for title in ('CUT hosts the International Conference on the Scholarship of Teaching and Learning',
+                      'University launches new bursary for engineers', 'Foundation announces bursary partnership with Acme'):
+            row, reason = d.analyse(page(title, 'South African students. Applications close 28 February 2027.'), 'https://acme.co.za/x', {}, TODAY)
+            self.assertIsNone(row, title)
+
+    def test_real_listing_still_passes(self):
+        row, reason = d.analyse(GOOD, 'https://acme.co.za/bursary', {}, TODAY)
+        self.assertIsNotNone(row, reason)
+        self.assertEqual(row['title'], 'Acme Engineering Bursary 2027')
+
+
 if __name__ == '__main__':
     unittest.main()
