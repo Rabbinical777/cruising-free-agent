@@ -342,6 +342,10 @@ class Titles(unittest.TestCase):
         long = 'Apply now for the chance to receive funding that will change your life and the lives of everyone around you this year'
         self.assertEqual(d.tidy_title(long, ''), '')
 
+    def test_marketing_lines_are_not_names(self):
+        self.assertEqual(d.tidy_title('Unlock Your Future: Apply for the 2027 Mayoral Bursary Today!', ''), '')
+        self.assertEqual(d.tidy_title('Invest in your future.', 'Pyrotec Bursary | Pyrotec'), 'Pyrotec Bursary')
+
     def test_long_title_falls_back_to_the_page_title(self):
         long = 'Apply now for the chance to receive funding that will change your life and the lives of everyone around you this year'
         self.assertEqual(d.tidy_title(long, 'Acme Bursary | Acme'), 'Acme Bursary')
@@ -353,6 +357,12 @@ class NewsPages(unittest.TestCase):
                       'University launches new bursary for engineers', 'Foundation announces bursary partnership with Acme'):
             row, reason = d.analyse(page(title, 'South African students. Applications close 28 February 2027.'), 'https://acme.co.za/x', {}, TODAY)
             self.assertIsNone(row, title)
+
+    def test_marketing_title_on_a_bursary_page_uses_the_provider_name(self):
+        row, reason = d.analyse(page('Invest in your future.', 'Pyrotec bursary for South African students. Applications close on 28 February 2027.', '<meta property="og:site_name" content="Pyrotec">'),
+                                'https://pyrotec.co.za/bursary/', {'provider': 'Pyrotec'}, TODAY)
+        self.assertIsNotNone(row, reason)
+        self.assertEqual(row['title'], 'Pyrotec Bursary')
 
     def test_real_listing_still_passes(self):
         row, reason = d.analyse(GOOD, 'https://acme.co.za/bursary', {}, TODAY)
