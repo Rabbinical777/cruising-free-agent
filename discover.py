@@ -260,8 +260,9 @@ def tidy_title(title, page_title=''):
     m = NAME_THEN_VERB.match(t)
     if m:  # "The Mandela Rhodes Scholarship is a life-changing journey." -> "The Mandela Rhodes Scholarship"
         t = m.group('n')
+    marketing = bool(re.match(r'(unlock|invest|apply|welcome|discover|start|build|your future|secure|claim)\b', t, re.I)) or t.endswith('!')
     t = t.rstrip(' .!')
-    if len(t) > 110 or len(t.split()) > 16:
+    if marketing or len(t) > 110 or len(t.split()) > 16:
         alt = ' '.join((page_title or '').split())
         for sep in (' | ', ' - ', ' – ', ' — '):
             if sep in alt:
@@ -294,6 +295,10 @@ def analyse(html, url, ctx, today):
                 provider = provider or last
                 title = first
     title = tidy_title(title[:300], page_title)[:140].strip()
+    if not title:
+        path = urlsplit(url).path
+        if provider and re.search(r'bursar|scholarship', path, re.I):
+            title = '%s %s' % (provider, 'Scholarship' if re.search(r'scholarship', path, re.I) and not re.search(r'bursar', path, re.I) else 'Bursary')
     if not title:
         return None, 'title reads like a sentence, not a name'
     if NEWS_PATH.search(urlsplit(url).path) or NEWS_TITLE.search(title):
