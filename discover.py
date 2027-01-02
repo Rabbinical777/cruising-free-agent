@@ -47,7 +47,9 @@ GENERIC_TITLES = {'bursaries', 'bursary', 'scholarships', 'scholarship', 'contac
                   'student funding', 'funding', 'external bursaries', 'external bursary opportunities', 'payable fees', 'apply now',
                   'careers', 'students', 'graduates', 'bursary applications', 'apply'}
 NEWS_PATH = re.compile(r'/(news|blog|blogs|articles?|events?|press|stories|media-releases?)/', re.I)
-NEWS_TITLE = re.compile(r'conference|\bwinners?\b|awarded|alumnus|alumni|graduation|congratulat|\bhosts?\b|celebrat|ceremony|webinar|workshop', re.I)
+NEWS_TITLE = re.compile(r'conference|\bwinners?\b|awarded|alumnus|alumni|graduation|congratulat|\bhosts?\b|celebrat|ceremony|webinar|workshop'
+                        r'|\blaunch(?:es|ed)\b|\bannounc|\bunveil|\bdonat|\bsigns?\b|partnership with|annual report|year in review|scholarship of ', re.I)
+NAME_THEN_VERB = re.compile(r'^(?P<n>(?:the\s+)?[A-Z0-9][^.!?|]{3,80}?(?:bursary|bursaries|scholarships?|programme|program|award|fellowship|fund|trust|foundation))\s+(?:is|are|offers|provides|helps|gives|supports)\b', re.I)
 NOT_STUDENTS = re.compile(r'\b(workers|employees|staff)\b', re.I)
 SA_WORDS = re.compile(r'south africa|south african|\bsa citizens?\b', re.I)
 OPEN_ABROAD = re.compile(r'south africa|south african|african|all nationalit|any nationalit|international students|developing countr|low- and middle|commonwealth', re.I)
@@ -246,6 +248,28 @@ class Head(c.HTMLParser):
             self.h1 += data
 
 
+def tidy_title(title, page_title=''):
+    """Turns a headline into a listing name. Returns '' when it reads like a sentence or a news line rather than a name."""
+    t = ' '.join((title or '').split())
+    # "Site | Page name" or "Page name | Site": keep the part that is about funding
+    if ' | ' in t:
+        parts = [p.strip() for p in t.split(' | ') if p.strip()]
+        good = [p for p in parts if RELEVANT.search(p)]
+        if good:
+            t = max(good, key=len) if len(good) > 1 and any(p.lower().startswith(parts[0].lower()) for p in good) else good[0]
+    m = NAME_THEN_VERB.match(t)
+    if m:  # "The Mandela Rhodes Scholarship is a life-changing journey." -> "The Mandela Rhodes Scholarship"
+        t = m.group('n')
+    t = t.rstrip(' .!')
+    if len(t) > 110 or len(t.split()) > 16:
+        alt = ' '.join((page_title or '').split())
+        for sep in (' | ', ' - ', ' – ', ' — '):
+            if sep in alt:
+                alt = alt.split(sep)[0]
+        t = alt.rstrip(' .!') if 6 <= len(alt) <= 110 and RELEVANT.search(alt) else ''
+    return t
+
+
 def analyse(html, url, ctx, today):
     """Read one page. Returns (row, None) to add it, or (None, reason) to skip it."""
     head = Head()
@@ -269,7 +293,9 @@ def analyse(html, url, ctx, today):
             if len(last) <= 45 and len(first) >= 8:
                 provider = provider or last
                 title = first
-    title = title[:140].strip()
+    title = tidy_title(title[:300], page_title)[:140].strip()
+    if not title:
+        return None, 'title reads like a sentence, not a name'
     if NEWS_PATH.search(urlsplit(url).path) or NEWS_TITLE.search(title):
         return None, 'news or event page, not a listing'
     if NOT_STUDENTS.search(title):
